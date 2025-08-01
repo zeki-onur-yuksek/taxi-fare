@@ -1,0 +1,35 @@
+Future Work
+
+	1. TRP, DST ve EFF değerlerine göre sürücüler arasında bir sınıflandırma yapılabilir ve buna dayalı bir ödül-teşvik programı uygulanabilir.
+TRP (Trip Count – Sefer Sayısı)
+Tanım: Bir taksinin bir gün içinde gerçekleştirdiği toplam yolculuk (müşteri taşıma) sayısıdır.
+DST (Distance – Toplam Kat Edilen Mesafe)
+Tanım: Taksi tarafından bir gün içinde yapılan toplam mesafedir. Bu hem yolcu ile gidilen mesafeyi (ride distance), hem de yolcusuz dolaşma mesafesini (cruising distance) içerir.
+EFF (Efficiency – Verimlilik)
+Tanım: Gün içinde taksinin yolcu ile gittiği mesafenin, toplam kat ettiği mesafeye oranıdır.
+
+Assessment of Profitability of Small-Scale Traditional Taxi Services: A Case Study of a Taxi Stand
+Yazarlar: Nihat Can Karabulut, Halit Özen Kaynak: Journal of Transportation and Logistics, 2024
+
+
+	2. Amaç; yolcu bekleme sürelerini azaltmak, sürücülerin kârlılığını artırmak ve genel şehir içi ulaşımı daha verimli hale getirmektir.
+
+a. Talep Tahmini
+Girdi: Saatlik zaman diliminde pickup sayıları (location_id bazlı)
+Yapı:
+LSTM katmanları (600-600 nöronlu 2 katmanlı en iyi sonuç)
+MDN ile Gaussian dağılım tahmini
+
+Çıktı: Pickup yoğunluk haritası (ısı haritası) ve olasılık dağılımı
+
+b. Ücret Tahmini
+Girdi Özellikleri:
+Mesafe, süre, tarih/saat bilgisi vb.
+
+Model: Ensemble
+LR, RR, MLP
+GridSearchCV + 5-fold CV ile ağırlık optimizasyonu
+Ağırlıklar: wl, wr, wm (0.05 adımlı)
+
+Çıktı: Tahmini ücret (USD)
+Kaynak Taxi Demand and Fare Prediction with Hybrid Models: Enhancing Efficiency and User Experience in City Transportation (Applied Sciences, 2023)
